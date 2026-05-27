@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMatch - Il Talento Tecnico per l'Industria 5.0 (Beta)</title>
+    <style>
+        /* RESET GENERALE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #09090b; 
+            --bg-card: #111114; 
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --accent-gold: #c39e6a; 
+            --border-color: rgba(255, 255, 255, 0.05); 
+            --glow: rgba(195, 158, 106, 0.3); 
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 80% 20%, rgba(195, 158, 106, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 10% 70%, rgba(195, 158, 106, 0.03) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* HEADER & NAVIGAZIONE */
+        header {
+            background-color: rgba(9, 9, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* HERO SECTION CON SCELTA IN ALTO */
+        .hero {
+            padding: 9rem 0 4rem 0;
+            text-align: center;
+        }
+
+        .hero-tagline {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border-bottom: 1px solid rgba(195, 158, 106, 0.2);
+            padding-bottom: 0.25rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p.hero-description {
+            max-width: 800px;
+            margin: 0 auto 0.5rem auto;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .paths-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .path-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .path-card:hover {
+            border-color: var(--accent-gold);
+            background: rgba(195, 158, 106, 0.02);
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px var(--glow);
+        }
+
+        .path-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .path-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            min-height: 48px;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        /* INTERFACCIA MODULI */
+        .form-section {
+            display: none;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.85rem;
+            background: #09090b;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        /* WORKY CHATBOX */
+        .worky-box {
+            border: 1px dashed var(--accent-gold);
+            background: rgba(195, 158, 106, 0.02);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .worky-chat {
+            background: #09090b;
+            padding: 1rem;
+            border-left: 3px solid var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .file-btn {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        /* SETTORI SECTION */
+        .sectors {
+            margin-bottom: 6rem;
+        }
+
+        .sectors h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .sector-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .sector-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .sector-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .sector-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER & PRIVACY */
+        footer {
+            background: #000;
+            color: var(--text-muted);
+            padding: 4rem 0;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 4rem;
+        }
+
+        .footer-left {
+            flex: 1;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .beta-text {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .privacy-box {
+            background: rgba(255, 255, 255, 0.01);
+            padding: 2rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .privacy-box h4 {
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .privacy-box ol {
+            padding-left: 1.1rem;
+        }
+
+        .privacy-box li {
+            margin-bottom: 0.75rem;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 968px) {
+            .paths-grid { grid-template-columns: 1fr; }
+            .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <datalist id="tech-skills">
+        <option value="Programmazione Robot KUKA">
+        <option value="Programmazione Robot FANUC">
+        <option value="Integrazione Cobot Universal Robots">
+        <option value="Cinematica dei bracci antropomorfi">
+        
+        <option value="Programmazione PLC Siemens (TIA Portal)">
+        <option value="Programmazione PLC Rockwell (Studio 5000)">
+        <option value="Sviluppo sistemi SCADA / HMI">
+        <option value="Sistemi di Motion Control & Inverter">
+        
+        <option value="Protocolli Industriali (PROFINET, EtherCAT)">
+        <option value="Modbus RTU/TCP">
+        <option value="Cybersecurity di reti industriali OT">
+        
+        <option value="Sviluppo software C++ per Robotica">
+        <option value="Integrazione ROS (Robot Operating System)">
+        <option value="Sistemi di Computer Vision industriale">
+        <option value="Algoritmi di Intelligenza Artificiale applicata">
+        
+        <option value="Progettazione schemi elettrici (Eplan P8)">
+        <option value="Manutenzione meccatronica predittiva">
+    </datalist>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">TechMatch</div>
+            <ul class="nav-links">
+                <li><a href="#settori">Settori</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero container">
+        <span class="hero-tagline">AUTOMAZIONE & ROBOTICA RECRUITING NODE</span>
+        <h1>Il talento tecnico per l'Industria 5.0</h1>
+        <p class="hero-description">Seleziona il tuo profilo per accedere ai moduli di inserimento e configurazione.</p>
+        
+        <div class="paths-grid">
+            <div class="path-card" onclick="showForm('lavoratore-form')">
+                <span class="icon">👤</span>
+                <h3>Sei un Lavoratore?</h3>
+                <p>Inserisci i tuoi dati, le competenze ed ottimizza il tuo CV con l'assistente virtuale Worky.</p>
+                <button class="btn-gold">Seleziona Lavoratore</button>
+            </div>
+            
+            <div class="path-card" onclick="showForm('azienda-form')">
+                <span class="icon">🏢</span>
+                <h3>Sei un'Azienda?</h3>
+                <p>Crea il tuo profilo societario e pubblica subito annunci per figure iper-specializzate.</p>
+                <button class="btn-gold">Seleziona Azienda</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <section id="lavoratore-form" class="form-section">
+            <h2>Profilo Lavoratore / Specialista</h2>
+            <form onsubmit="event.preventDefault(); alert('Dati Lavoratore salvati nella Beta!');">
+                <div class="form-group">
+                    <label>Nome e Cognome</label>
+                    <input type="text" placeholder="Es. Mario Rossi" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Professionale</label>
+                    <input type="email" placeholder="Es. m.rossi@outlook.it" required>
+                </div>
+                <div class="form-group">
+                    <label>Esperienze Lavorative Precedenti</label>
+                    <textarea rows="3" placeholder="Descrivi brevemente i tuoi ruoli passati..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Le tue Competenze Tecniche Primarie</label>
+                    <input type="text" list="tech-skills" placeholder="Scrivi liberamente o seleziona dal menù tecnologico guidato...">
+                </div>
+
+                <div class="worky-box">
+                    <div style="margin-bottom: 0.5rem;">🤖 <strong>Worky</strong> // AI Assistant</div>
+                    <div class="worky-chat" id="worky-feedback">
+                        "Ciao! Carica il tuo Curriculum qui sotto. Analizzerò i tuoi dati per consigliarti eventuali correzioni o competenze mancanti richieste dal settore dell'automazione."
+                    </div>
+                    <label class="file-btn">
+                        <input type="file" style="display:none;" onchange="simulateWorky()">
+                        Carica Curriculum
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-gold" style="width: 100%;">Salva Profilo</button>
+            </form>
+        </section>
+
+        <section id="azienda-form" class="form-section">
+            <h2>Profilo Aziendale & Annuncio</h2>
+            <form onsubmit="event.preventDefault(); alert('Annuncio pubblicato nella Beta!');">
+                <div class="form-group">
+                    <label>Ragione Sociale Azienda</label>
+                    <input type="text" placeholder="Es. NextGen Robotics S.p.A." required>
+                </div>
+                <div class="form-group">
+                    <label>Sede e Contatto Email</label>
+                    <input type="email" placeholder="hr@azienda.it" required>
+                </div>
+                <div class="form-group">
+                    <label>Figura Lavorativa Ricercata</label>
+                    <input type="text" placeholder="Es. Programmatore PLC / Integratore Cobot" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Competenze Tecniche Richieste per il Ruolo</label>
+                    <input type="text" list="tech-skills" placeholder="Scrivi liberamente la skill o seleziona una voce standard per il matching automatico...">
+                </div>
+                
+                <div class="form-group">
+                    <label>Dettagli Aggiuntivi della Posizione</label>
+                    <textarea rows="3" placeholder="Descrivi i macchinari, le mansioni e il contesto aziendale..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-gold" style="width: 100%;">Pubblica Annuncio</button>
+            </form>
+        </section>
+
+    </div>
+
+    <section id="settori" class="container sectors">
+        <h2>Campi di applicazione tecnologica</h2>
+        <div class="sectors-grid">
+            <div class="sector-card">
+                <span class="sector-icon">🤖</span>
+                <h4>Robotica Industriale</h4>
+                <p>Bracci antropomorfi e Cobot.</p>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">⚙️</span>
+                <h4>Automazione</h4>
+                <p>Sistemi PLC e Motion Control.</p>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🧠</span>
+                <h4>AI Applicata</h4>
+                <p>Sistemi di Computer Vision.</p>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🖥️</span>
+                <h4>HMI / SCADA</h4>
+                <p>Controllo di supervisione.</p>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🛡️</span>
+                <h4>Cybersecurity OT</h4>
+                <p>Sicurezza delle reti industriali.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="privacy">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">TechMatch</div>
+                <p class="beta-text">Versione Beta realizzata da Studenti ITS Prime</p>
+                <p>Sandbox sperimentale didattica incentrata sui Sistemi Informativi e l'Automazione Industriale.</p>
+            </div>
+            
+            <div class="privacy-box">
+                <h4>Informativa sulla Privacy (Art. 13 GDPR)</h4>
+                <ol>
+                    <li><strong>Finalità:</strong> I dati raccolti sono trattati dagli studenti unicamente per scopi accademici e di test della piattaforma.</li>
+                    <li><strong>Trattamento Assistente (Worky):</strong> I file caricati per l'analisi del CV vengono elaborati localmente in simulazione senza alcuna memorizzazione o profilazione commerciale.</li>
+                    <li><strong>Conservazione:</strong> Tutti i dati personali fittizi o reali inseriti durante questa fase beta verranno rimossi permanentemente al termine del ciclo di esame.</li>
+                </ol>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showForm(formId) {
+            document.getElementById('lavoratore-form').classList.remove('active');
+            document.getElementById('azienda-form').classList.remove('active');
+            
+            const targetForm = document.getElementById(formId);
+            targetForm.classList.add('active');
+            
+            targetForm.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function simulateWorky() {
+            const feedback = document.getElementById('worky-feedback');
+            feedback.innerHTML = "<span style='color: var(--accent-gold);'>⚡ [Analisi in corso...] Analisi della stringa del CV...</span>";
+            
+            setTimeout(() => {
+                feedback.innerHTML = `🤖 <strong>[Worky] Analisi Terminata:</strong> Profilo solido. Ti consiglio tuttavia di allineare le diciture delle tue skill usando il menù a tendina integrato nel modulo (es. scegliendo <em>"Programmazione PLC Siemens (TIA Portal)"</em>). In questo modo il nostro algoritmo incrocerà istantaneamente i tuoi dati con le ricerche identiche delle aziende partner, garantendoti un matching dell'80% più veloce!`;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
